@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { TeacherDoubtChatBubble } from '../../features/doubts/TeacherDoubtChatBubble';
 
 export const NAV_ITEMS = [
   { to: '/dashboard', label: 'My Dashboard', icon: LayoutDashboard },
@@ -188,10 +189,13 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
       {/* Main Content Area */}
       <main className="flex-1 lg:pl-[252px] min-w-0">
-        <div className="mx-auto w-full max-w-[1160px] px-4 py-6 sm:px-8 sm:py-8">
+        <div className="mx-auto w-full max-w-[1160px] px-4 pt-6 pb-24 sm:px-8 sm:pt-8 sm:pb-24">
           {children}
         </div>
       </main>
+
+      {/* Persistent Floating Teacher Doubt Chat Bubble (authenticated student routes only) */}
+      <TeacherDoubtChatBubble />
     </div>
   );
 };
