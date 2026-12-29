@@ -1,0 +1,6 @@
+{
+  "name": "EduSync AI — Student Portal",
+  "description": "Calm, editorial student learning portal with grounded study notes, interactive flashcards, timed practice quizzes, citation-backed RAG doubt solver, assignments, mastery analytics, and a 7-day adaptive revision planner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
