@@ -2,8 +2,22 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AlertCircle, MessageCircle, Minus, RotateCcw, Send, X } from 'lucide-react';
 import { useDoubtChat } from './useDoubtChat';
 
-export const TeacherDoubtChatBubble: React.FC = () => {
-  const [open, setOpen] = useState(false);
+export interface TeacherDoubtChatBubbleProps {
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+export const TeacherDoubtChatBubble: React.FC<TeacherDoubtChatBubbleProps> = ({
+  open: controlledOpen,
+  onOpenChange,
+}) => {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
+  const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const value = typeof next === 'function' ? next(open) : next;
+    if (onOpenChange) onOpenChange(value);
+    if (controlledOpen === undefined) setInternalOpen(value);
+  };
   const [draft, setDraft] = useState('');
   const endRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);

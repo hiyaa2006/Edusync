@@ -3,6 +3,7 @@ import { ShieldAlert } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/ui/Primitives';
+import { BrandLogo } from '../../components/ui/BrandLogo';
 
 export const UnauthorizedRolePage: React.FC = () => {
   const { user, logout } = useAuth();
@@ -14,7 +15,8 @@ export const UnauthorizedRolePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F2] flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#FAF9F2] flex flex-col items-center justify-center p-6">
+      <BrandLogo size="sm" showWordmark className="mb-6" />
       <div className="w-full max-w-md rounded-xl bg-white border border-[#344E41]/15 p-8 text-center">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#F8EAE6] text-[#8C3D2E]">
           <ShieldAlert className="w-6 h-6" />

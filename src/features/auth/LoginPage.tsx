@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { ApiError } from '../../lib/apiClient';
 import { Button, ErrorBanner } from '../../components/ui/Primitives';
+import { BrandLogo } from '../../components/ui/BrandLogo';
 
 export const LoginPage: React.FC = () => {
   const { user, login, register, authError, clearAuthError } = useAuth();
@@ -45,19 +46,12 @@ export const LoginPage: React.FC = () => {
 
   return (
     <main className="min-h-screen bg-[#FAF9F2] flex flex-col items-center justify-center px-5 py-10 sm:px-8 sm:py-14">
-      <div className="w-full max-w-[440px] space-y-6">
-        <header className="text-center space-y-2.5">
-          <p className="font-display text-[28px] sm:text-[32px] font-semibold tracking-tight text-[#344E41] leading-tight">
+      <div className="w-full max-w-[440px] space-y-5">
+        <header className="text-center space-y-2">
+          <BrandLogo size="lg" className="mx-auto" />
+          <h1 className="font-display text-[28px] sm:text-[32px] font-semibold tracking-tight text-[#344E41] leading-tight">
             EduSync AI
-          </p>
-          <h1 className="font-display text-[20px] sm:text-[22px] font-medium text-[#344E41] leading-snug">
-            Calm, source-grounded study built around your teacher&apos;s notes.
           </h1>
-          <p className="text-[14px] text-[#526B5D] leading-relaxed max-w-sm mx-auto">
-            {mode === 'login'
-              ? 'Sign in with your university email to access your enrolled classes and revision plan.'
-              : 'Create a student account to join classes using a teacher invite code.'}
-          </p>
         </header>
 
         {(error || authError) && (
